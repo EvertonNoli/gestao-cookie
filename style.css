@@ -1,0 +1,1010 @@
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Aparência da página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8ede3;
+    color: #5c3d2e;
+    min-height: 100vh;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #795548;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 0 0 25px 25px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 14px;
+    color: #f5e6d3;
+}
+
+/* Conteúdo principal */
+main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 25px 20px;
+}
+
+/* Organização do menu */
+nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* Aparência dos botões */
+button {
+    background-color: white;
+    color: #5c3d2e;
+    border: none;
+    border-radius: 15px;
+    padding: 30px 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: 0.2s;
+}
+
+/* Efeito ao passar o mouse */
+button:hover {
+    background-color: #efddca;
+}
+
+/* Efeito ao pressionar o botão */
+button:active {
+    transform: scale(0.96);
+}
+
+/* Controle de visibilidade */
+[hidden] {
+    display: none !important;
+}
+
+/* Títulos das telas */
+h2 {
+    font-size: 22px;
+    margin: 20px 0;
+}
+
+/* Formulários */
+form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Identificação dos campos */
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Campos de preenchimento */
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d7c3b5;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #5c3d2e;
+    background-color: white;
+}
+
+/* Botão de cadastro */
+form button {
+    background-color: #795548;
+    color: white;
+    padding: 16px;
+    margin-top: 10px;
+}
+
+/* Efeito no botão de cadastro */
+form button:hover {
+    background-color: #654337;
+}
+
+/* Botão de voltar */
+#tela-ingredientes > button {
+    padding: 12px 20px;
+}
+
+/* Cartão de ingrediente */
+.ingrediente-card {
+    background-color: white;
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Nome do ingrediente */
+.ingrediente-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* Informações do ingrediente */
+.ingrediente-card p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* Botão de exclusão */
+.botao-excluir {
+    background-color: #c0392b;
+    color: white;
+    padding: 10px 18px;
+    font-size: 14px;
+    border-radius: 8px;
+    margin-top: 12px;
+    box-shadow: none;
+}
+
+.botao-excluir:hover {
+    background-color: #a93226;
+}
+
+/* Botão de edição */
+.botao-editar {
+    background-color: #795548;
+    color: white;
+    padding: 10px 18px;
+    font-size: 14px;
+    border-radius: 8px;
+    margin-top: 12px;
+    margin-right: 10px;
+    box-shadow: none;
+}
+
+.botao-editar:hover {
+    background-color: #654337;
+}
+
+/* Botão de cancelar edição */
+#botao-cancelar {
+    background-color: #e5d5c8;
+    color: #5c3d2e;
+    margin-top: 0;
+}
+
+#botao-cancelar:hover {
+    background-color: #d7c3b5;
+}
+
+/* Resumo financeiro da receita */
+#resumo-receita {
+    background-color: #f8ede3;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #d7c3b5;
+}
+
+#resumo-receita p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+#resumo-receita h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#resumo-receita h3:last-child {
+    margin-bottom: 0;
+    color: #38784a;
+}
+
+/* Pesquisa de receitas */
+#pesquisa-receitas {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #d7c3b5;
+    border-radius: 12px;
+    background-color: white;
+    font-size: 16px;
+    color: #5c3d2e;
+    transition: 0.2s;
+}
+
+#pesquisa-receitas:focus {
+    outline: none;
+    border-color: #795548;
+    box-shadow: 0 0 0 3px rgba(121, 85, 72, 0.15);
+}
+
+#pesquisa-receitas::placeholder {
+    color: #a38b7d;
+}
+
+/* Lista de receitas cadastradas */
+#lista-receitas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#lista-receitas .ingrediente-card {
+    margin-bottom: 0;
+}
+
+/* Ingredientes da receita em construção */
+#lista-ingredientes-receita {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#lista-ingredientes-receita .ingrediente-card {
+    margin-bottom: 0;
+}
+
+/* Botão de detalhes */
+.botao-detalhes {
+    background-color: #ae8b75;
+    color: white;
+    padding: 10px 18px;
+    font-size: 14px;
+    border-radius: 8px;
+    margin-top: 12px;
+    margin-right: 10px;
+    box-shadow: none;
+}
+
+.botao-detalhes:hover {
+    background-color: #96735f;
+}
+
+/* Cancelar edição de receita */
+#botao-cancelar-receita {
+    background-color: #e5d5c8;
+    color: #5c3d2e;
+    margin-top: 0;
+}
+
+#botao-cancelar-receita:hover {
+    background-color: #d7c3b5;
+}
+
+/* Botão de voltar da precificação */
+#tela-precificacao > button {
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+/* Resumos financeiros da precificação */
+#resumo-custo-ingredientes,
+#resumo-precificacao {
+    background-color: #f8ede3;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #d7c3b5;
+}
+
+#resumo-precificacao p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+#resumo-precificacao h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#resumo-precificacao h3:last-child {
+    margin-bottom: 0;
+}
+
+#preco-sugerido,
+#lucro-estimado {
+    color: #38784a;
+}
+
+/* Pesquisa de precificações */
+#pesquisa-precificacoes {
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+/* Lista de precificações cadastradas */
+#lista-precificacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#lista-precificacoes .ingrediente-card {
+    margin-bottom: 0;
+}
+
+/* Resumo do preço praticado */
+#resumo-preco-praticado {
+    background-color: #f8ede3;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #d7c3b5;
+}
+
+#resumo-preco-praticado p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+#resumo-preco-praticado h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#resumo-preco-praticado h3:last-child {
+    margin-bottom: 0;
+}
+
+/* Botão de cancelar edição da precificação */
+#botao-cancelar-precificacao {
+    background-color: #e5d5c8;
+    color: #5c3d2e;
+    margin-top: 0;
+}
+
+#botao-cancelar-precificacao:hover {
+    background-color: #d7c3b5;
+}
+
+#pesquisa-precificacoes:focus {
+    outline: none;
+    border-color: #795548;
+    box-shadow: 0 0 0 3px rgba(121, 85, 72, 0.15);
+}
+
+#pesquisa-precificacoes::placeholder {
+    color: #a38b7d;
+}
+
+/* ========================================
+   MÓDULO DE PRODUÇÃO
+   ======================================== */
+
+#tela-producao > button {
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+#resumo-producao {
+    background-color: #f8ede3;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #d7c3b5;
+}
+
+#resumo-producao p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+#resumo-producao h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#resumo-producao h3:last-child {
+    margin-bottom: 0;
+}
+
+#quantidade-disponivel,
+#faturamento-potencial,
+#resultado-potencial {
+    color: #38784a;
+}
+
+#pesquisa-producoes {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+#lista-producoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#aviso-producao {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffe69c;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+#lista-producoes .ingrediente-card {
+    margin-bottom: 0;
+}
+
+#pesquisa-producoes:focus {
+    outline: none;
+    border-color: #795548;
+    box-shadow: 0 0 0 3px rgba(121, 85, 72, 0.15);
+}
+
+#pesquisa-producoes::placeholder {
+    color: #a38b7d;
+}
+
+#botao-cancelar-producao {
+    background-color: #e5d5c8;
+    color: #5c3d2e;
+    margin-top: 0;
+}
+
+#botao-cancelar-producao:hover {
+    background-color: #d7c3b5;
+}
+
+#receita-producao:disabled {
+    background-color: #f0e5dc;
+    opacity: 0.8;
+}
+
+/* Painel mensal de produção */
+#painel-producao-mensal {
+    background-color: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+#mes-producao {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+#indicadores-producao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.indicador-producao {
+    background-color: #f8ede3;
+    padding: 14px 10px;
+    border-radius: 10px;
+    border: 1px solid #d7c3b5;
+    overflow-wrap: anywhere;
+}
+
+.indicador-producao p {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.indicador-producao h3 {
+    font-size: 20px;
+}
+
+#mensal-perdas,
+#mensal-taxa-perdas {
+    color: #c0392b;
+}
+
+#mensal-aproveitaveis,
+#mensal-faturamento,
+#mensal-resultado {
+    color: #38784a;
+}
+
+@media (max-width: 340px) {
+    #indicadores-producao {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Simulador de planejamento mensal */
+#resumo-planejamento {
+    background-color: #f8ede3;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #d7c3b5;
+}
+
+#resumo-planejamento p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+#resumo-planejamento h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#resumo-planejamento h3:last-child {
+    margin-bottom: 0;
+}
+
+#planejamento-disponiveis,
+#planejamento-faturamento,
+#planejamento-resultado {
+    color: #38784a;
+}
+
+#aviso-planejamento {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffe69c;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* ========================================
+   MÓDULO DE VENDAS
+   ======================================== */
+
+#tela-vendas > button {
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+#lista-estoque {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.estoque-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    overflow-wrap: anywhere;
+}
+
+.estoque-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.estoque-card h2 {
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.estoque-card p {
+    font-size: 12px;
+}
+
+#estoque-venda {
+    color: #38784a;
+}
+
+#resumo-venda {
+    background-color: #f8ede3;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #d7c3b5;
+}
+
+#resumo-venda p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+#resumo-venda h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#resumo-venda h3:last-child {
+    margin-bottom: 0;
+}
+
+#valor-total-venda {
+    color: #38784a;
+}
+
+#pesquisa-vendas {
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+#lista-vendas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+@media (max-width: 340px) {
+    #lista-estoque {
+        grid-template-columns: 1fr;
+    }
+}
+
+#aviso-venda {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffe69c;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+#lista-vendas .ingrediente-card {
+    margin-bottom: 0;
+}
+
+#pesquisa-vendas:focus {
+    outline: none;
+    border-color: #795548;
+    box-shadow: 0 0 0 3px rgba(121, 85, 72, 0.15);
+}
+
+#pesquisa-vendas::placeholder {
+    color: #a38b7d;
+}
+
+#botao-cancelar-venda {
+    background-color: #e5d5c8;
+    color: #5c3d2e;
+    margin-top: 0;
+}
+
+#botao-cancelar-venda:hover {
+    background-color: #d7c3b5;
+}
+
+#receita-venda:disabled {
+    background-color: #f0e5dc;
+    opacity: 0.8;
+}
+
+/* Painel mensal de vendas */
+#painel-vendas-mensal {
+    background-color: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+#mes-vendas {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+#indicadores-vendas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.indicador-venda {
+    background-color: #f8ede3;
+    padding: 14px 10px;
+    border-radius: 10px;
+    border: 1px solid #d7c3b5;
+    overflow-wrap: anywhere;
+}
+
+.indicador-venda p {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.indicador-venda h3 {
+    font-size: 20px;
+}
+
+#mensal-descontos {
+    color: #c0392b;
+}
+
+#mensal-faturamento-vendas,
+#mensal-resultado-vendas,
+#mensal-margem-vendas {
+    color: #38784a;
+}
+
+#mensal-sabor-vendido {
+    font-size: 16px;
+}
+
+@media (max-width: 340px) {
+    #indicadores-vendas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Controle de descartes e baixas */
+
+#resumo-descarte {
+    background-color: #f8ede3;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #d7c3b5;
+}
+
+#resumo-descarte p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+#resumo-descarte h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#resumo-descarte h3:last-child {
+    margin-bottom: 0;
+}
+
+#estoque-descarte {
+    color: #38784a;
+}
+
+#custo-descarte {
+    color: #c0392b;
+}
+
+#lista-descartes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#lista-descartes .ingrediente-card {
+    margin-bottom: 0;
+}
+
+/* Módulo financeiro */
+
+#tela-financeiro > button {
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+#painel-financeiro {
+    background-color: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+#mes-financeiro {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+#indicadores-financeiros,
+#painel-estoque-financeiro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.indicador-financeiro {
+    background-color: #f8ede3;
+    padding: 14px 10px;
+    border-radius: 10px;
+    border: 1px solid #d7c3b5;
+    overflow-wrap: anywhere;
+}
+
+.indicador-financeiro p {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.indicador-financeiro h3 {
+    font-size: 20px;
+}
+
+#painel-estoque-financeiro {
+    background-color: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+#financeiro-descontos,
+#financeiro-cmv,
+#financeiro-descartes,
+#financeiro-perdas {
+    color: #c0392b;
+}
+
+#financeiro-faturamento,
+#financeiro-unidades-estoque,
+#financeiro-valor-estoque {
+    color: #38784a;
+}
+
+@media (max-width: 340px) {
+
+    #indicadores-financeiros,
+    #painel-estoque-financeiro {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Despesas adicionais */
+
+#pesquisa-despesas {
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+#lista-despesas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#lista-despesas .ingrediente-card {
+    margin-bottom: 0;
+}
+
+#botao-cancelar-despesa {
+    background-color: #e5d5c8;
+    color: #5c3d2e;
+    margin-top: 0;
+}
+
+#botao-cancelar-despesa:hover {
+    background-color: #d7c3b5;
+}
+
+#financeiro-despesas {
+    color: #c0392b;
+}
+
+#financeiro-resultado-final {
+    font-size: 24px;
+}
+
+/* Desempenho por sabor */
+
+#painel-rentabilidade {
+    background-color: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+#ordenacao-rentabilidade {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+#lista-rentabilidade {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rentabilidade-card {
+    background-color: #f8ede3;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #d7c3b5;
+    overflow-wrap: anywhere;
+}
+
+.rentabilidade-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.rentabilidade-card p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.barra-rentabilidade {
+    height: 10px;
+    background-color: #e5d5c8;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.barra-rentabilidade-preenchimento {
+    height: 100%;
+    background-color: #795548;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+/* Configurações e backup */
+
+#tela-configuracoes > button {
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+.configuracao-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.configuracao-card h3 {
+    margin-bottom: 12px;
+}
+
+.configuracao-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.configuracao-card button {
+    background-color: #795548;
+    color: white;
+    padding: 14px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.configuracao-card input {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.aviso-backup {
+    color: #856404;
+    background-color: #fff3cd;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+#menu-principal button:last-child {
+    grid-column: 1 / -1;
+}
+
+/* Ícones do menu principal */
+
+#menu-principal button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 10px;
+}
+
+.icone-menu {
+    font-size: 30px;
+    line-height: 1;
+}
+
+#menu-principal button:last-child {
+    flex-direction: row;
+}
+
+#menu-principal button:last-child .icone-menu {
+    font-size: 24px;
+}

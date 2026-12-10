@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Gestão de Cookies</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#795548">
+</head>
+
+
+<body>
+<header>
+    <h1>Gestão de Cookies</h1>
+    <p>Controle de custos, produção e vendas</p>
+</header>
+
+<main>
+    <nav id="menu-principal">
+
+    <button onclick="abrirIngredientes()">
+        <span class="icone-menu">📦</span>
+        Ingredientes
+    </button>
+
+    <button onclick="abrirReceitas()">
+        <span class="icone-menu">📖</span>
+        Receitas
+    </button>
+
+    <button onclick="abrirPrecificacao()">
+        <span class="icone-menu">🧮</span>
+        Precificação
+    </button>
+
+    <button onclick="abrirProducao()">
+        <span class="icone-menu">🍪</span>
+        Produção
+    </button>
+
+    <button onclick="abrirVendas()">
+        <span class="icone-menu">🛍️</span>
+        Vendas
+    </button>
+
+    <button onclick="abrirFinanceiro()">
+        <span class="icone-menu">📊</span>
+        Financeiro
+    </button>
+
+    <button onclick="abrirConfiguracoes()">
+        <span class="icone-menu">⚙️</span>
+        Configurações
+    </button>
+
+</nav>
+    <section id="tela-ingredientes" hidden>
+        <button onclick="voltarMenu()">Voltar</button>
+        <h2 id="titulo-formulario">Cadastrar ingrediente</h2>
+        <form id="form-ingredientes">
+            <label for = "nome">Nome do Ingrediente</label>
+            <input type = "text" id="nome" required>
+            <label for="quantidade">Quantidade comprada</label>
+            <input type="number" id="quantidade" min="0.01" step = "0.01" required>
+
+            <label for = "unidade">Unidade de medida</label>
+            <select id = "unidade">
+                <option value="g">Gramas(g)</option>
+                <option value="kg">Quilogramas(kg)</option>
+                <option value="ml">Mililitros(ml)</option>
+                <option value="l">Litros(l)</option>
+                <option value ="un">Unidades</option>
+            </select>
+
+            <label for="preco">Preço Pago(R$)</label>
+            <input type="number" id="preco"
+            min="0" step="0.01" required>
+
+            <button type="submit" id="botao-cadastrar">
+                Cadastrar ingrediente</button>
+        
+
+        <button type="button" id="botao-cancelar"
+        onclick="cancelarEdicao()" hidden>
+        Cancelar Edição</button>
+        </form>
+
+         <h2>Ingredientes Cadastrados</h2>
+         <input type="search"
+         id="pesquisa-ingredientes"
+         placeholder="Pesquisar ingrediente..."
+         aria-label="Pesquisa ingrediente">
+
+         <div id="lista-ingredientes"></div>
+
+    </section>
+
+    <section id="tela-receitas" hidden>
+        <button onclick="voltarMenuReceitas()">Voltar</button>
+
+        <h2 id = "titulo-receita">Cadastrar Receita</h2>
+
+        <form id = "form-receitas">
+            <label for="nome-receita">Nome da receita</label>
+            <input type="text" id="nome-receita" required>
+
+            <label for ="rendimento">Quantidade de cookies que a receita rende</label>
+            <input type="number" id="rendimento"
+            min="1" step="1" required>
+
+            <h3>Ingredientes da receita</h3>
+
+            <label for="ingrediente-receita">
+                Selecionar ingrediente
+            </label>
+
+            <select id="ingrediente-receita">
+                <option value="">Selecione um ingrediente</option>
+            </select>
+
+            <label for="quantidade-receita">
+                Quantidade utilizada
+            </label>
+
+            <input type="number" id="quantidade-receita"
+            min="0.01" step="0.01">
+
+            <label for="unidade-receita">Unidade de medida</label>
+
+            <select id="unidade-receita">
+                <option value="g">Gramas (g)</option>
+                <option value="kg">Quilogramas (kg)</option>
+                <option value="ml">Mililitros (ml)</option>
+                <option value="l">Litros (l)</option>
+                <option value="un">Unidades</option>
+            </select>
+
+            <button type="button" onclick="adicionarIngredienteReceita()">
+                + Adicionar ingrediente
+            </button>
+            <div id="lista-ingredientes-receita"></div>
+
+        <div id="resumo-receita">
+
+            <p>Custo total da receita:</p>
+            <h3 id="custo-total-receita">R$ 0,00</h3>
+
+            <p>Custo por cookie:</p>
+            <h3 id="custo-unitario-receita">R$ 0,00</h3>
+
+        </div>
+
+        <button type="submit" id="botao-cadastrar-receita">
+            Cadastrar receita
+        </button>
+        <button type="button" id="botao-cancelar-receita"
+        onclick="limparFormularioReceita()" hidden>
+        Cancelar edicão    
+        </button>
+
+    </form>
+
+        <h2>Receitas cadastradas</h2>
+
+        <input type="search"
+               id="pesquisa-receitas"
+               placeholder="Pesquisar receita..."
+               aria-label="Pesquisar receita">
+
+    <div id="lista-receitas"></div>
+
+   </section>
+   <section id="tela-precificacao" hidden>
+
+    <button onclick="voltarMenuPrecificacao()">
+        Voltar
+    </button>
+
+    <h2 id="titulo-precificacao">Precificação</h2>
+
+    <form id="form-precificacao">
+
+        <label for="receita-precificacao">
+            Selecione uma receita
+        </label>
+
+        <select id="receita-precificacao" required>
+            <option value="">Selecione uma receita</option>
+        </select>
+
+        <div id="resumo-custo-ingredientes">
+
+            <p>Custo dos ingredientes por cookie:</p>
+
+            <h3 id="custo-ingredientes-precificacao">
+                R$ 0,00
+            </h3>
+
+        </div>
+
+        <h3>Custos adicionais por cookie</h3>
+
+        <h3>Embalagens</h3>
+
+        <label for="preco-pacote-embalagem">
+            Preço do pacote de sacos plásticos (R$)
+        </label>
+
+        <input type="number" id="preco-pacote-embalagem"
+        min="0" step="0.01" value="0">
+
+        <label for="quantidade-embalagens">
+            Quantidade de sacos no pacote
+        </label>
+
+        <input type="number" id="quantidade-embalagens"
+        min="1" step="1" value="1">
+
+        <label for="custo-fita">
+            Custo estimado da fita por embalagem (R$)
+        </label>
+
+        <input type="number" id="custo-fita"
+            min="0" step="0.01" value="0">
+
+        <p>Custo da embalagem por cookie:</p>
+        <h3 id="custo-embalagem">R$ 0,00</h3>
+
+        <label for="custo-energia">
+            Energia elétrica por cookie (R$) - Opcional
+        </label>
+
+        <input type="number" id="custo-energia"
+        min="0" step="0.01" value="0">
+
+        <label for="custo-gas">
+            Gás por cookie (R$) - Opcional
+        </label>
+
+        <input type="number" id="custo-gas"
+        min="0" step="0.01" value="0">
+
+        <h3>Mão de obra</h3>
+
+        <label for="valor-hora-trabalho">
+            Valor da hora de trabalho (R$)
+        </label>
+
+        <input type="number" id="valor-hora-trabalho"
+            min="0" step="0.01" value="0">
+
+        <label for="tempo-producao">
+            Tempo de trabalho por receita (minutos)
+        </label>
+
+        <input type="number" id="tempo-producao"
+        min="0" step="1" value="0">
+
+        <p>Custo da mão de obra por cookie:</p>
+        <h3 id="custo-mao-obra">R$ 0,00</h3>
+
+        <label for="outros-custos">
+            Outros custos (R$) - Opcional
+        </label>
+
+        <input type="number" id="outros-custos"
+            min="0" step="0.01" value="0">
+
+        <h3>Formação do preço de venda</h3>
+
+        <label for="taxas-venda">
+            Taxas sobre vendas (%) - Opcional
+        </label>
+
+        <input type="number" id="taxas-venda"
+            min="0" max="99.99" step="0.01" value="0">
+
+        <label for="margem-lucro">
+            Margem de lucro desejada (%)
+        </label>
+
+        <input type="number" id="margem-lucro"
+            min="0" max="99.99" step="0.01" value="30">
+
+        <div id="resumo-precificacao">
+
+            <p>Custo total por cookie:</p>
+            <h3 id="custo-total-precificacao">R$ 0,00</h3>
+
+            <p>Markup multiplicador:</p>
+            <h3 id="markup-precificacao">0,00</h3>
+
+            <p>Preço de venda sugerido:</p>
+            <h3 id="preco-sugerido">R$ 0,00</h3>
+
+            <p>Resultado estimado por cookie:</p>
+            <h3 id="lucro-estimado">R$ 0,00</h3>
+
+        </div>
+
+        <h3>Preço de venda praticado</h3>
+
+        <label for="preco-praticado">
+            Por quanto você vende cada cookie? (R$)
+        </label>
+
+        <input type="number" id="preco-praticado"
+            min="0.01" step="0.01">
+
+        <div id="resumo-preco-praticado">
+
+        <p>Resultado estimado por cookie:</p>
+        <h3 id="resultado-praticado">R$ 0,00</h3>
+
+        <p>Margem efetiva sobre a venda:</p>
+        <h3 id="margem-efetiva">0,00%</h3>
+
+</div>
+
+        <button type="submit"
+            id="botao-salvar-precificacao">
+            Salvar precificação
+        </button>
+
+        <button type="button"
+            id="botao-cancelar-precificacao"
+            onclick="limparFormularioPrecificacao()" hidden>
+            Cancelar edição
+        </button>
+
+        
+
+    </form>
+
+    <h2>Precificações cadastradas</h2>
+
+    <input type="search"
+        id="pesquisa-precificacoes"
+        placeholder="Pesquisar precificação..."
+        aria-label="Pesquisar precificação">
+
+    <div id="lista-precificacoes"></div>
+</section>
+
+    <!-- Tela de produção -->
+<section id="tela-producao" hidden>
+
+    <button onclick="voltarMenuProducao()">
+        Voltar
+    </button>
+
+    <h2 id="titulo-producao">
+        Registrar produção
+    </h2>
+
+    <form id="form-producao">
+
+        <label for="data-producao">
+            Data da produção
+        </label>
+
+        <input type="date" id="data-producao">
+
+        <label for="receita-producao">
+            Selecione uma receita
+        </label>
+
+        <select id="receita-producao" required>
+
+            <option value="">
+                Selecione uma receita
+            </option>
+
+        </select>
+
+        <label for="quantidade-produzida">
+            Quantidade produzida
+        </label>
+
+        <input type="number"
+            id="quantidade-produzida"
+            min="1"
+            step="1"
+            required>
+
+        <label for="quantidade-perdida">
+            Quantidade perdida (opcional)
+        </label>
+
+        <input type="number"
+            id="quantidade-perdida"
+            min="0"
+            step="1"
+            value="0">
+        <p id="aviso-producao" hidden></p>
+        <div id="resumo-producao">
+
+            <p>Quantidade disponível para venda:</p>
+
+            <h3 id="quantidade-disponivel">0</h3>
+
+            <p>Custo unitário estimado:</p>
+
+            <h3 id="custo-unitario-producao">
+                R$ 0,00
+            </h3>
+
+            <p>Custo total da produção:</p>
+
+            <h3 id="custo-total-producao">
+                R$ 0,00
+            </h3>
+
+            <p>Faturamento potencial:</p>
+
+            <h3 id="faturamento-potencial">
+                R$ 0,00
+            </h3>
+
+            <p>Resultado potencial:</p>
+
+            <h3 id="resultado-potencial">
+                R$ 0,00
+            </h3>
+
+        </div>
+
+        <button type="submit"
+            id="botao-registrar-producao">
+            Registrar produção
+        </button>
+
+        <button type="button"
+            id="botao-cancelar-producao"
+            onclick="limparFormularioProducao()" hidden>
+            Cancelar edição
+        </button>
+
+    </form>
+
+    <h2>Resumo mensal de produção</h2>
+
+<div id="painel-producao-mensal">
+
+    <label for="mes-producao">
+        Selecione o mês
+    </label>
+
+    <input type="month" id="mes-producao">
+
+    <div id="indicadores-producao">
+
+        <div class="indicador-producao">
+            <p>Lotes produzidos</p>
+            <h3 id="mensal-lotes">0</h3>
+        </div>
+
+        <div class="indicador-producao">
+            <p>Cookies produzidos</p>
+            <h3 id="mensal-produzidos">0</h3>
+        </div>
+
+        <div class="indicador-producao">
+            <p>Cookies perdidos</p>
+            <h3 id="mensal-perdas">0</h3>
+        </div>
+
+        <div class="indicador-producao">
+            <p>Taxa de perdas</p>
+            <h3 id="mensal-taxa-perdas">0%</h3>
+        </div>
+
+        <div class="indicador-producao">
+            <p>Cookies aproveitáveis</p>
+            <h3 id="mensal-aproveitaveis">0</h3>
+        </div>
+
+        <div class="indicador-producao">
+            <p>Custo de produção</p>
+            <h3 id="mensal-custo">R$ 0,00</h3>
+        </div>
+
+        <div class="indicador-producao">
+            <p>Faturamento potencial</p>
+            <h3 id="mensal-faturamento">R$ 0,00</h3>
+        </div>
+
+        <div class="indicador-producao">
+            <p>Resultado potencial</p>
+            <h3 id="mensal-resultado">R$ 0,00</h3>
+        </div>
+
+    </div>
+
+</div>
+
+    <h2>Planejamento mensal</h2>
+
+<form id="form-planejamento">
+
+    <label for="receita-planejamento">
+        Selecione uma receita
+    </label>
+
+    <select id="receita-planejamento">
+        <option value="">
+            Selecione uma receita
+        </option>
+    </select>
+
+    <label for="quantidade-planejamento">
+        Cookies por produção
+    </label>
+
+    <input type="number"
+        id="quantidade-planejamento"
+        min="1"
+        step="1"
+        value="50">
+
+    <label for="frequencia-planejamento">
+        Produções por semana
+    </label>
+
+    <input type="number"
+        id="frequencia-planejamento"
+        min="1"
+        step="1"
+        value="2">
+
+    <label for="semanas-planejamento">
+        Semanas de produção
+    </label>
+
+    <input type="number"
+        id="semanas-planejamento"
+        min="1"
+        max="5"
+        step="1"
+        value="4">
+
+    <label for="perdas-planejamento">
+        Cookies perdidos por produção (opcional)
+    </label>
+
+    <input type="number"
+        id="perdas-planejamento"
+        min="0"
+        step="1"
+        value="0">
+
+    <p id="aviso-planejamento" hidden></p>
+
+    <div id="resumo-planejamento">
+
+        <p>Produção mensal estimada:</p>
+        <h3 id="planejamento-produzidos">—</h3>
+
+        <p>Cookies disponíveis para venda:</p>
+        <h3 id="planejamento-disponiveis">—</h3>
+
+        <p>Custo mensal estimado:</p>
+        <h3 id="planejamento-custo">—</h3>
+
+        <p>Faturamento potencial:</p>
+        <h3 id="planejamento-faturamento">—</h3>
+
+        <p>Taxas estimadas sobre vendas:</p>
+        <h3 id="planejamento-taxas">—</h3>
+
+        <p>Resultado mensal potencial:</p>
+        <h3 id="planejamento-resultado">—</h3>
+
+    </div>
+
+</form>
+
+    <h2>Histórico de produção</h2>
+
+    <input type="search"
+        id="pesquisa-producoes"
+        placeholder="Pesquisar produção..."
+        aria-label="Pesquisar produção">
+
+    <div id="lista-producoes"></div>
+
+</section>
+
+<!-- Tela de vendas -->
+<section id="tela-vendas" hidden>
+
+    <button onclick="voltarMenuVendas()">
+        Voltar
+    </button>
+
+    <h2>Estoque disponível</h2>
+
+    <div id="lista-estoque"></div>
+
+    <h2 id="titulo-venda">Registrar venda</h2>
+
+    <form id="form-vendas">
+
+        <label for="data-venda">
+            Data da venda
+        </label>
+
+        <input type="date" id="data-venda">
+
+        <label for="receita-venda">
+            Selecione o sabor
+        </label>
+
+        <select id="receita-venda" required>
+            <option value="">
+                Selecione um sabor
+            </option>
+        </select>
+
+        <p>Estoque disponível:</p>
+
+        <h3 id="estoque-venda">0</h3>
+
+        <label for="quantidade-venda">
+            Quantidade vendida
+        </label>
+
+        <input type="number"
+            id="quantidade-venda"
+            min="1"
+            step="1"
+            required>
+
+        <label for="preco-unitario-venda">
+            Preço por cookie (R$)
+        </label>
+
+        <input type="number"
+            id="preco-unitario-venda"
+            min="0.01"
+            step="0.01"
+            required>
+
+        <label for="desconto-venda">
+            Desconto total (R$) - Opcional
+        </label>
+
+        <input type="number"
+            id="desconto-venda"
+            min="0"
+            step="0.01"
+            value="0">
+
+        <label for="pagamento-venda">
+            Forma de pagamento (opcional)
+        </label>
+
+        <select id="pagamento-venda">
+
+            <option value = "nao-informado">Não informado</option>
+
+            <option value="pix">Pix</option>
+
+            <option value="dinheiro">
+                Dinheiro
+            </option>
+
+            <option value="credito">
+                Cartão de crédito
+            </option>
+
+            <option value="debito">
+                Cartão de débito
+            </option>
+
+            <option value="outros">
+                Outros
+            </option>
+
+        </select>
+
+        <p id="aviso-venda" hidden></p>
+
+        <div id="resumo-venda">
+
+            <p>Valor bruto da venda:</p>
+            <h3 id="valor-bruto-venda">R$ 0,00</h3>
+
+            <p>Desconto:</p>
+            <h3 id="valor-desconto-venda">R$ 0,00</h3>
+
+            <p>Valor total da venda:</p>
+            <h3 id="valor-total-venda">R$ 0,00</h3>
+
+        </div>
+
+        <button type="submit"
+            id="botao-registrar-venda">
+            Registrar venda
+        </button>
+
+        <button type="button"
+            id="botao-cancelar-venda"
+            onclick="limparFormularioVenda()" hidden>
+            Cancelar edição
+        </button>
+
+    </form>
+
+    <h2>Registrar descarte ou baixa de estoque</h2>
+
+<form id="form-descartes">
+
+    <label for="data-descarte">
+        Data
+    </label>
+
+    <input type="date" id="data-descarte">
+
+    <label for="receita-descarte">
+        Selecione o sabor
+    </label>
+
+    <select id="receita-descarte" required>
+        <option value="">Selecione um sabor</option>
+    </select>
+
+    <label for="quantidade-descarte">
+        Quantidade
+    </label>
+
+    <input type="number"
+        id="quantidade-descarte"
+        min="1"
+        step="1"
+        required>
+
+    <label for="motivo-descarte">
+        Motivo
+    </label>
+
+    <select id="motivo-descarte">
+        <option value="Vencimento">Vencimento</option>
+        <option value="Danos">Danos</option>
+        <option value="Consumo próprio">Consumo próprio</option>
+        <option value="Doação">Doação</option>
+        <option value="Outros">Outros</option>
+    </select>
+
+    <div id="resumo-descarte">
+
+        <p>Estoque disponível:</p>
+
+        <h3 id="estoque-descarte">0</h3>
+
+        <p>Custo da baixa:</p>
+
+        <h3 id="custo-descarte">R$ 0,00</h3>
+
+    </div>
+
+    <button type="submit">
+        Registrar baixa
+    </button>
+
+</form>
+
+<h2>Histórico de descartes e baixas</h2>
+
+<div id="lista-descartes"></div>
+
+    <h2>Resumo mensal de vendas</h2>
+
+<div id="painel-vendas-mensal">
+
+    <label for="mes-vendas">
+        Selecione o mês
+    </label>
+
+    <input type="month" id="mes-vendas">
+
+    <div id="indicadores-vendas">
+
+        <div class="indicador-venda">
+            <p>Vendas registradas</p>
+            <h3 id="mensal-total-vendas">0</h3>
+        </div>
+
+        <div class="indicador-venda">
+            <p>Cookies vendidos</p>
+            <h3 id="mensal-cookies-vendidos">0</h3>
+        </div>
+
+        <div class="indicador-venda">
+            <p>Faturamento bruto</p>
+            <h3 id="mensal-faturamento-bruto">R$ 0,00</h3>
+        </div>
+
+        <div class="indicador-venda">
+            <p>Descontos concedidos</p>
+            <h3 id="mensal-descontos">R$ 0,00</h3>
+        </div>
+
+        <div class="indicador-venda">
+            <p>Faturamento após descontos</p>
+            <h3 id="mensal-faturamento-vendas">R$ 0,00</h3>
+        </div>
+
+        <div class="indicador-venda">
+            <p>Custo dos produtos vendidos</p>
+            <h3 id="mensal-cmv">R$ 0,00</h3>
+        </div>
+
+        <div class="indicador-venda">
+            <p>Resultado das vendas</p>
+            <h3 id="mensal-resultado-vendas">R$ 0,00</h3>
+        </div>
+
+        <div class="indicador-venda">
+            <p>Margem sobre vendas</p>
+            <h3 id="mensal-margem-vendas">0%</h3>
+        </div>
+
+        <div class="indicador-venda">
+            <p>Ticket médio por registro</p>
+            <h3 id="mensal-ticket-medio">R$ 0,00</h3>
+        </div>
+
+        <div class="indicador-venda">
+            <p>Sabor mais vendido</p>
+            <h3 id="mensal-sabor-vendido">—</h3>
+        </div>
+
+    </div>
+
+</div>
+
+    <h2>Histórico de vendas</h2>
+
+    <input type="search"
+        id="pesquisa-vendas"
+        placeholder="Pesquisar venda..."
+        aria-label="Pesquisar venda">
+
+    <div id="lista-vendas"></div>
+
+</section>
+
+<section id="tela-financeiro" hidden>
+
+    <button onclick="voltarMenuFinanceiro()">
+        Voltar
+    </button>
+
+    <h2>Resumo financeiro mensal</h2>
+
+    <div id="painel-financeiro">
+
+        <label for="mes-financeiro">
+            Selecione o mês
+        </label>
+
+        <input type="month" id="mes-financeiro">
+
+        <div id="indicadores-financeiros">
+
+            <div class="indicador-financeiro">
+                <p>Faturamento bruto</p>
+                <h3 id="financeiro-bruto">R$ 0,00</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Descontos concedidos</p>
+                <h3 id="financeiro-descontos">R$ 0,00</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Faturamento após descontos</p>
+                <h3 id="financeiro-faturamento">R$ 0,00</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Custo das mercadorias vendidas</p>
+                <h3 id="financeiro-cmv">R$ 0,00</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Resultado bruto das vendas</p>
+                <h3 id="financeiro-resultado-bruto">R$ 0,00</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Descartes e baixas</p>
+                <h3 id="financeiro-descartes">R$ 0,00</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Produções totalmente perdidas</p>
+                <h3 id="financeiro-perdas">R$ 0,00</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Resultado antes das despesas adicionais</p>
+                <h3 id="financeiro-resultado">R$ 0,00</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Margem do resultado</p>
+                <h3 id="financeiro-margem">—</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Custo das produções do mês</p>
+                <h3 id="financeiro-producao">R$ 0,00</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Despesas adicionais</p>
+                <h3 id="financeiro-despesas">R$ 0,00</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Resultado final gerencial</p>
+                <h3 id="financeiro-resultado-final">R$ 0,00</h3>
+            </div>
+
+            <div class="indicador-financeiro">
+                <p>Margem final gerencial</p>
+                <h3 id="financeiro-margem-final">—</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2>Desempenho por sabor</h2>
+
+<div id="painel-rentabilidade">
+
+    <label for="ordenacao-rentabilidade">
+        Classificar por
+    </label>
+
+    <select id="ordenacao-rentabilidade">
+
+        <option value="quantidade">
+            Mais vendidos
+        </option>
+
+        <option value="faturamento">
+            Maior faturamento
+        </option>
+
+        <option value="resultado">
+            Maior resultado
+        </option>
+
+        <option value="margem">
+            Maior margem
+        </option>
+
+    </select>
+
+    <div id="lista-rentabilidade"></div>
+
+</div>
+
+    <h2 id="titulo-despesa">
+    Registrar despesa adicional
+</h2>
+
+<form id="form-despesas">
+
+    <label for="data-despesa">
+        Data da despesa
+    </label>
+
+    <input type="date" id="data-despesa">
+
+    <label for="descricao-despesa">
+        Descrição
+    </label>
+
+    <input type="text"
+        id="descricao-despesa"
+        placeholder="Ex.: Entrega de cookies"
+        required>
+
+    <label for="categoria-despesa">
+        Categoria
+    </label>
+
+    <select id="categoria-despesa">
+
+        <option value="Transporte">
+            Transporte
+        </option>
+
+        <option value="Publicidade">
+            Publicidade
+        </option>
+
+        <option value="Manutenção">
+            Manutenção
+        </option>
+
+        <option value="Tarifas">
+            Tarifas
+        </option>
+
+        <option value="Outros">
+            Outros
+        </option>
+
+    </select>
+
+    <label for="valor-despesa">
+        Valor (R$)
+    </label>
+
+    <input type="number"
+        id="valor-despesa"
+        min="0.01"
+        step="0.01"
+        required>
+
+    <button type="submit"
+        id="botao-registrar-despesa">
+        Registrar despesa
+    </button>
+
+    <button type="button"
+        id="botao-cancelar-despesa"
+        onclick="limparFormularioDespesa()"
+        hidden>
+        Cancelar edição
+    </button>
+
+</form>
+
+<h2>Histórico de despesas</h2>
+
+<input type="search"
+    id="pesquisa-despesas"
+    placeholder="Pesquisar despesa...">
+
+<div id="lista-despesas"></div>
+
+
+    <h2>Posição atual do estoque</h2>
+
+    <div id="painel-estoque-financeiro">
+
+        <div class="indicador-financeiro">
+            <p>Cookies disponíveis</p>
+            <h3 id="financeiro-unidades-estoque">0</h3>
+        </div>
+
+        <div class="indicador-financeiro">
+            <p>Valor do estoque a preço de custo</p>
+            <h3 id="financeiro-valor-estoque">R$ 0,00</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="tela-configuracoes" hidden>
+
+    <button onclick="voltarMenuConfiguracoes()">
+        Voltar
+    </button>
+
+    <h2>Backup e segurança</h2>
+
+    <div class="configuracao-card">
+
+        <h3>Exportar dados</h3>
+
+        <p>
+            Salve uma cópia de todos os registros
+            do aplicativo.
+        </p>
+
+        <button onclick="exportarBackup()">
+            Baixar backup
+        </button>
+
+    </div>
+
+    <div class="configuracao-card">
+
+        <h3>Restaurar dados</h3>
+
+        <p>
+            Recupere os registros utilizando
+            um arquivo de backup.
+        </p>
+
+        <input type="file"
+            id="arquivo-backup"
+            accept=".json,application/json">
+
+        <button onclick="importarBackup()">
+            Restaurar backup
+        </button>
+
+        <p class="aviso-backup">
+            Atenção: a restauração substituirá
+            os dados atuais do aplicativo.
+        </p>
+
+    </div>
+
+    <div class="configuracao-card">
+
+        <h3>Sobre o aplicativo</h3>
+
+        <p>Gestão de Cookies</p>
+
+        <p>Versão 1.0.0</p>
+
+        <p>Controle de custos, produção e vendas.</p>
+
+    </div>
+
+</section>
+
+
+</main>
+<script src="script.js"></script>
+
+</body>
+</html>
